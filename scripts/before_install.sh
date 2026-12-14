@@ -1,6 +1,6 @@
 #!/bin/bash
 # BeforeInstall : préparer le système avant la copie des fichiers.
-# Les instances créées par l'ASG ne contiennent que l'agent CodeDeploy (User Data).
+# Exécuté par CodeDeploy et par le User Data du Launch Template (premier démarrage).
 set -euo pipefail
 echo "[before_install] installation des paquets systeme"
 dnf install -y python3 python3-pip nginx

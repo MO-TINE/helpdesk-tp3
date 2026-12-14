@@ -119,7 +119,7 @@ Fichiers ajoutés pour le TP 3 :
 | `scripts/install.sh` | AfterInstall : lit les secrets dans Parameter Store, écrit `/etc/helpdesk/helpdesk.env` (600), crée le venv, installe les services, crée les tables |
 | `scripts/start.sh` | ApplicationStart : redémarre `helpdesk` et Nginx |
 | `scripts/validate.sh` | ValidateService : vérifie `/health` via Nginx |
-| `deploy/user-data-lt.sh` | User Data du Launch Template : installe l'agent CodeDeploy |
+| `deploy/user-data-lt.sh` | User Data du Launch Template : installe l'agent CodeDeploy puis HelpDesk au premier démarrage |
 
 Aucun secret n'est stocké dans ce dépôt : `DATABASE_URL` et `SECRET_KEY` sont lus au déploiement dans
 AWS Systems Manager Parameter Store (`/helpdesk/*`, type SecureString).
