@@ -1,0 +1,35 @@
+# CodeDeploy (plateforme EC2/On-Premises) - HelpDesk TP3
+# Copie tout le dépôt dans /opt/helpdesk puis exécute les scripts de cycle de vie.
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /opt/helpdesk
+file_exists_behavior: OVERWRITE
+permissions:
+  - object: /opt/helpdesk/scripts
+    pattern: "*.sh"
+    mode: 755
+    type:
+      - file
+hooks:
+  ApplicationStop:
+    - location: scripts/stop.sh
+      timeout: 60
+      runas: root
+  BeforeInstall:
+    - location: scripts/before_install.sh
+      timeout: 300
+      runas: root
+  AfterInstall:
+    - location: scripts/install.sh
+      timeout: 600
+      runas: root
+  ApplicationStart:
+    - location: scripts/start.sh
+      timeout: 120
+      runas: root
+  ValidateService:
+    - location: scripts/validate.sh
+      timeout: 120
+      runas: root

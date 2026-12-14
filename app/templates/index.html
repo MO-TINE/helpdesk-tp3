@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <div><p class="eyebrow">PORTAIL DE SUPPORT INFORMATIQUE</p><h1>Une demande ? Nous sommes là.</h1>
+  <p>Enregistrez une demande d'assistance et retrouvez-la dans la liste ci-dessous.</p></div>
+  <div class="counter"><strong>{{ tickets|length }}</strong><span>demande(s)</span></div>
+</section>
+<section class="panel">
+  <h2>Créer une demande</h2>
+  <form method="post" action="{{ url_for('main.create_ticket') }}">
+    <div class="fields">
+      <label>Nom complet<input name="requester" maxlength="100" required placeholder="Ex. Awa Diop"></label>
+      <label>Adresse e-mail<input name="email" type="email" maxlength="150" required placeholder="awa@example.com"></label>
+    </div>
+    <label>Objet<input name="subject" maxlength="160" required placeholder="Ex. Problème d'accès à ma messagerie"></label>
+    <label>Description<textarea name="description" maxlength="4000" rows="4" required placeholder="Décrivez votre besoin..."></textarea></label>
+    <button type="submit">Envoyer la demande</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Demandes enregistrées</h2>
+  {% if tickets %}
+  <div class="table-scroll"><table><thead><tr><th>N°</th><th>Demandeur</th><th>Objet</th><th>Statut</th><th>Date</th></tr></thead><tbody>
+  {% for ticket in tickets %}<tr><td>#{{ ticket.id }}</td><td>{{ ticket.requester }}<small>{{ ticket.email }}</small></td><td>{{ ticket.subject }}<small>{{ ticket.description }}</small></td><td><span class="status">{{ ticket.status }}</span></td><td>{{ ticket.created_at.strftime("%d/%m/%Y %H:%M") }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">Aucune demande pour le moment. Créez la première !</p>{% endif %}
+</section>
+{% endblock %}

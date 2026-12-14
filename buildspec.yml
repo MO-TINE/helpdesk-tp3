@@ -1,0 +1,35 @@
+# CodeBuild - HelpDesk TP3
+# Contrôle la structure du projet, teste que l'application démarre, puis produit l'artefact ZIP.
+version: 0.2
+
+env:
+  variables:
+    # Base SQLite en mémoire, uniquement pour le test de fumée (aucun secret réel ici).
+    DATABASE_URL: "sqlite:///:memory:"
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+  pre_build:
+    commands:
+      - echo "Controle de la structure du depot"
+      - test -f wsgi.py
+      - test -f requirements.txt
+      - test -f appspec.yml
+      - test -d scripts
+      - 'for f in scripts/*.sh; do bash -n "$f" || exit 1; done'
+  build:
+    commands:
+      - python -m compileall -q app
+      - pip install --quiet --disable-pip-version-check -r requirements.txt
+      - python tests/smoke_test.py
+  post_build:
+    commands:
+      - chmod +x scripts/*.sh
+      - 'find . -name "__pycache__" -type d -prune -exec rm -rf {} +'
+
+artifacts:
+  files:
+    - '**/*'
+  discard-paths: no
